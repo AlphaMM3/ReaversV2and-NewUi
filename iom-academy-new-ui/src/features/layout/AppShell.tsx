@@ -199,12 +199,12 @@ export default function AppShell({ user, onUserChange, onLogout, children, pendi
       prev.map((n) =>
         n.id === noticeId && !n.acknowledged_by.some((a) => a.user_id === user.id)
           ? {
-              ...n,
-              acknowledged_by: [
-                ...n.acknowledged_by,
-                { user_id: user.id, name: user.name, role: user.role, at: new Date().toISOString() },
-              ],
-            }
+            ...n,
+            acknowledged_by: [
+              ...n.acknowledged_by,
+              { user_id: user.id, name: user.name, role: user.role, at: new Date().toISOString() },
+            ],
+          }
           : n,
       ),
     )
@@ -244,7 +244,7 @@ export default function AppShell({ user, onUserChange, onLogout, children, pendi
     setOpenGroups((prev) => {
       if (prev[activeGroup]) return prev
       const next = { ...prev, [activeGroup]: true }
-      try { localStorage.setItem(SIDEBAR_STORAGE_KEY, JSON.stringify(next)) } catch {}
+      try { localStorage.setItem(SIDEBAR_STORAGE_KEY, JSON.stringify(next)) } catch { }
       return next
     })
   }, [breadcrumb.group?.key])
@@ -307,7 +307,7 @@ export default function AppShell({ user, onUserChange, onLogout, children, pendi
       for (const k of Object.keys(next) as NavGroupKey[]) {
         next[k] = k === key ? willOpen : false
       }
-      try { localStorage.setItem(SIDEBAR_STORAGE_KEY, JSON.stringify(next)) } catch {}
+      try { localStorage.setItem(SIDEBAR_STORAGE_KEY, JSON.stringify(next)) } catch { }
       return next
     })
   }
@@ -330,14 +330,14 @@ export default function AppShell({ user, onUserChange, onLogout, children, pendi
 
   async function handleLogout() {
     setLoggingOut(true)
-    try { await authApi.logout() } catch {}
+    try { await authApi.logout() } catch { }
     onLogout()
   }
 
   function toggleSidebarCollapse() {
     setSidebarCollapsed((prev) => {
       const next = !prev
-      try { localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? '1' : '0') } catch {}
+      try { localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? '1' : '0') } catch { }
       return next
     })
   }
@@ -746,149 +746,149 @@ export default function AppShell({ user, onUserChange, onLogout, children, pendi
                   </span>
                 )}
               </button>
-            {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface border border-border rounded-2xl shadow-xl z-40 overflow-hidden">
-                <div className="px-4 py-2.5 border-b border-border flex items-center justify-between">
-                  <span className="text-xs font-bold text-heading">Notifications</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNotifOpen(false)
-                      handleNavigate('#/communications')
-                    }}
-                    className="text-xs font-semibold text-primary-700 hover:underline cursor-pointer"
-                  >
-                    Open center →
-                  </button>
-                </div>
-                <div className="max-h-80 overflow-y-auto divide-y divide-border/60">
-                  {dockedAttentionItems.length > 0 && (
-                    <div className="bg-amber-50/50">
-                      <div className="px-4 py-2 flex items-center justify-between gap-2 border-b border-amber-200/60">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-red-600 inline-block" />
-                          Needs your attention ({dockedAttentionItems.length})
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAttentionDocked(false)
-                            setNotifOpen(false)
-                            handleNavigate('#/dashboard')
-                          }}
-                          className="text-[11px] font-semibold text-primary-700 hover:underline cursor-pointer"
-                        >
-                          Show card
-                        </button>
-                      </div>
-                      <div className="divide-y divide-amber-200/40">
-                        {dockedAttentionItems.map((item) => (
+              {notifOpen && (
+                <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface border border-border rounded-2xl shadow-xl z-40 overflow-hidden">
+                  <div className="px-4 py-2.5 border-b border-border flex items-center justify-between">
+                    <span className="text-xs font-bold text-heading">Notifications</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNotifOpen(false)
+                        handleNavigate('#/communications')
+                      }}
+                      className="text-xs font-semibold text-primary-700 hover:underline cursor-pointer"
+                    >
+                      Open center →
+                    </button>
+                  </div>
+                  <div className="max-h-80 overflow-y-auto divide-y divide-border/60">
+                    {dockedAttentionItems.length > 0 && (
+                      <div className="bg-amber-50/50">
+                        <div className="px-4 py-2 flex items-center justify-between gap-2 border-b border-amber-200/60">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-red-600 inline-block" />
+                            Needs your attention ({dockedAttentionItems.length})
+                          </span>
                           <button
-                            key={item.key}
                             type="button"
                             onClick={() => {
+                              setAttentionDocked(false)
                               setNotifOpen(false)
-                              handleNavigate(item.route)
+                              handleNavigate('#/dashboard')
                             }}
-                            className="w-full text-left px-4 py-2.5 text-xs hover:bg-amber-100/50 flex items-center justify-between gap-2 cursor-pointer"
+                            className="text-[11px] font-semibold text-primary-700 hover:underline cursor-pointer"
                           >
-                            <span className="font-medium text-heading">{item.text}</span>
-                            <span className="text-[11px] font-semibold text-primary-700 flex-shrink-0">Open →</span>
+                            Show card
                           </button>
-                        ))}
+                        </div>
+                        <div className="divide-y divide-amber-200/40">
+                          {dockedAttentionItems.map((item) => (
+                            <button
+                              key={item.key}
+                              type="button"
+                              onClick={() => {
+                                setNotifOpen(false)
+                                handleNavigate(item.route)
+                              }}
+                              className="w-full text-left px-4 py-2.5 text-xs hover:bg-amber-100/50 flex items-center justify-between gap-2 cursor-pointer"
+                            >
+                              <span className="font-medium text-heading">{item.text}</span>
+                              <span className="text-[11px] font-semibold text-primary-700 flex-shrink-0">Open →</span>
+                            </button>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
-                  {/* Active Support Tickets & Guardian Chats Section */}
-                  {computedTicketsCount > 0 && (
-                    <div className="bg-emerald-50/70 border-b border-emerald-100 p-3">
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-[11px] font-bold text-emerald-950 flex items-center gap-1.5">
-                          <MessageSquare className="w-3.5 h-3.5 text-emerald-700" />
-                          সাপোর্ট টিকেট ও চ্যাট ({computedTicketsCount})
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setNotifOpen(false)
-                            handleNavigate('#/tickets')
-                          }}
-                          className="text-[10px] font-bold text-emerald-700 hover:underline cursor-pointer"
-                        >
-                          সব দেখুন →
-                        </button>
-                      </div>
-                      <div className="space-y-1">
-                        {relevantTickets.slice(0, 4).map((t) => (
+                    )}
+                    {/* Active Support Tickets & Guardian Chats Section */}
+                    {computedTicketsCount > 0 && (
+                      <div className="bg-emerald-50/70 border-b border-emerald-100 p-3">
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="text-[11px] font-bold text-emerald-950 flex items-center gap-1.5">
+                            <MessageSquare className="w-3.5 h-3.5 text-emerald-700" />
+                            সাপোর্ট টিকেট ও চ্যাট ({computedTicketsCount})
+                          </span>
                           <button
-                            key={t.id}
                             type="button"
                             onClick={() => {
-                              try {
-                                sessionStorage.setItem('iom_active_ticket_id', t.id)
-                              } catch {}
                               setNotifOpen(false)
                               handleNavigate('#/tickets')
                             }}
-                            className="w-full text-left p-2 rounded-xl bg-white/95 border border-emerald-200/80 hover:border-emerald-400 text-xs transition-colors flex items-center justify-between cursor-pointer shadow-3xs"
+                            className="text-[10px] font-bold text-emerald-700 hover:underline cursor-pointer"
                           >
-                            <div className="min-w-0 flex-1">
-                              <p className="font-bold text-slate-900 truncate text-[11px]">
-                                #{t.token} · {t.student_name ? `${t.student_name}: ` : ''}{t.subject}
-                              </p>
-                              <p className="text-[10px] text-muted truncate">
-                                {(Array.isArray(t.replies) ? t.replies.length : 0) > 0
-                                  ? `সর্বশেষ: ${t.replies[t.replies.length - 1]?.message ?? ''}`
-                                  : t.description}
-                              </p>
-                            </div>
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 ml-2 shrink-0">
-                              {Array.isArray(t.replies) ? t.replies.length : 0} বার্তা
-                            </span>
+                            সব দেখুন →
                           </button>
-                        ))}
+                        </div>
+                        <div className="space-y-1">
+                          {relevantTickets.slice(0, 4).map((t) => (
+                            <button
+                              key={t.id}
+                              type="button"
+                              onClick={() => {
+                                try {
+                                  sessionStorage.setItem('iom_active_ticket_id', t.id)
+                                } catch { }
+                                setNotifOpen(false)
+                                handleNavigate('#/tickets')
+                              }}
+                              className="w-full text-left p-2 rounded-xl bg-white/95 border border-emerald-200/80 hover:border-emerald-400 text-xs transition-colors flex items-center justify-between cursor-pointer shadow-3xs"
+                            >
+                              <div className="min-w-0 flex-1">
+                                <p className="font-bold text-slate-900 truncate text-[11px]">
+                                  #{t.token} · {t.student_name ? `${t.student_name}: ` : ''}{t.subject}
+                                </p>
+                                <p className="text-[10px] text-muted truncate">
+                                  {(Array.isArray(t.replies) ? t.replies.length : 0) > 0
+                                    ? `সর্বশেষ: ${t.replies[t.replies.length - 1]?.message ?? ''}`
+                                    : t.description}
+                                </p>
+                              </div>
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 ml-2 shrink-0">
+                                {Array.isArray(t.replies) ? t.replies.length : 0} বার্তা
+                              </span>
+                            </button>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {notifications.length === 0 && dockedAttentionItems.length === 0 && computedTicketsCount === 0 ? (
-                    <p className="p-4 text-xs text-muted text-center">No notifications right now.</p>
-                  ) : (
-                    notifications.slice(0, 6).map((n) => (
-                      <div key={n.id} className="px-4 py-2.5 text-xs hover:bg-bg/60">
-                        <p className="font-semibold text-heading">{n.title || 'Academy Alert'}</p>
-                        <p className="text-muted mt-0.5 line-clamp-2">{n.message}</p>
-                      </div>
-                    ))
-                  )}
+                    {notifications.length === 0 && dockedAttentionItems.length === 0 && computedTicketsCount === 0 ? (
+                      <p className="p-4 text-xs text-muted text-center">No notifications right now.</p>
+                    ) : (
+                      notifications.slice(0, 6).map((n) => (
+                        <div key={n.id} className="px-4 py-2.5 text-xs hover:bg-bg/60">
+                          <p className="font-semibold text-heading">{n.title || 'Academy Alert'}</p>
+                          <p className="text-muted mt-0.5 line-clamp-2">{n.message}</p>
+                        </div>
+                      ))
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
-          {/* Visual UI Annotate & Note Button (Compact Icon Tool) */}
-          <button
-            type="button"
-            data-annotator-ui="true"
-            onClick={() => setAnnotating((a) => !a)}
-            aria-pressed={annotating}
-            title="Pin UI/UX notes directly on boxes or buttons (Alt+A)"
-            className={cn(
-              'relative w-9 h-9 rounded-md border flex items-center justify-center transition-colors cursor-pointer flex-shrink-0',
-              annotating
-                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                : 'bg-surface border-slate-200/90 text-slate-700 hover:bg-slate-50 hover:text-primary-700',
-            )}
-          >
-            <MessageSquarePlus className="w-4 h-4" />
-            {annotationCount > 0 && (
-              <span className="absolute -top-1 -right-1 px-1 min-w-[16px] h-[16px] rounded-full bg-teal-600 text-white text-[9px] font-bold flex items-center justify-center tabular-nums">
-                {annotationCount}
-              </span>
-            )}
-          </button>
-        </div>
-      </header>
+            {/* Visual UI Annotate & Note Button (Compact Icon Tool) */}
+            <button
+              type="button"
+              data-annotator-ui="true"
+              onClick={() => setAnnotating((a) => !a)}
+              aria-pressed={annotating}
+              title="Pin UI/UX notes directly on boxes or buttons (Alt+A)"
+              className={cn(
+                'relative w-9 h-9 rounded-md border flex items-center justify-center transition-colors cursor-pointer flex-shrink-0',
+                annotating
+                  ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                  : 'bg-surface border-slate-200/90 text-slate-700 hover:bg-slate-50 hover:text-primary-700',
+              )}
+            >
+              <MessageSquarePlus className="w-4 h-4" />
+              {annotationCount > 0 && (
+                <span className="absolute -top-1 -right-1 px-1 min-w-[16px] h-[16px] rounded-full bg-teal-600 text-white text-[9px] font-bold flex items-center justify-center tabular-nums">
+                  {annotationCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </header>
 
         {/* Expandable Mobile Command Search Strip */}
         {mobileSearchOpen && (
