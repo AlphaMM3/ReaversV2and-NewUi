@@ -71,26 +71,26 @@ export default function ProfileAccountPage({ user, role }: Props) {
     setPassMessage(null)
 
     if (!currentPassword) {
-      setPassMessage({ type: 'error', text: 'Please enter your current password' })
+      setPassMessage({ type: 'error', text: 'বর্তমান পাসওয়ার্ড লিখুন' })
       return
     }
-    if (newPassword.length < 6) {
-      setPassMessage({ type: 'error', text: 'New password must be at least 6 characters' })
+    if (newPassword.length < 12) {
+      setPassMessage({ type: 'error', text: 'নতুন পাসওয়ার্ড কমপক্ষে ১২ অক্ষরের হতে হবে' })
       return
     }
     if (newPassword !== confirmPassword) {
-      setPassMessage({ type: 'error', text: 'New password and confirm password do not match' })
+      setPassMessage({ type: 'error', text: 'নতুন পাসওয়ার্ড এবং কনফার্ম পাসওয়ার্ড মেলেনি' })
       return
     }
 
     setChangingPass(true)
     try {
-      await api.post('/auth/change-password', {
+      await api.post('/account/password', {
         current_password: currentPassword,
-        new_password: newPassword,
+        password: newPassword,
       })
-      setPassMessage({ type: 'success', text: 'Password changed successfully!' })
-      toast.success('Password changed successfully')
+      setPassMessage({ type: 'success', text: 'পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!' })
+      toast.success('পাসওয়ার্ড পরিবর্তন হয়েছে — অনুগ্রহ করে পুনরায় লগইন করুন')
       setCurrentPassword('')
       setNewPassword('')
       setConfirmPassword('')
